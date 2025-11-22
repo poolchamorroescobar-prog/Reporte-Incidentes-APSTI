@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Inseguridad Ciudadana - APSTI</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+    <div style="position: absolute; top: 10px; right: 20px;">
+        <button id="toggle-dark-mode" style="background: none; border: none; font-size: 24px; cursor: pointer;">🌙</button>
+    </div>
+
+    <h1 class="titulo-alerta">
+        🚨 ALERTA CIUDADANA 🚨
+        <span>¡Reporta un Incidente Ahora!</span>
+    </h1>
+
+    <audio id="sonidoAlarma" src="alarm.mp3" preload="auto"></audio>
+
+    <form id="formulario-reporte">
+        <h2>Datos del Incidente</h2>
+
+        <div>
+            <label for="tipo_incidente">Selecciona el Tipo de Incidente:</label>
+            <select id="tipo_incidente" name="tipo_incidente" required>
+                <option value="" disabled selected>-- Selecciona uno --</option>
+                <option value="robo">Robo / Asalto</option>
+                <option value="violencia_fisica">Violencia Física / Doméstica</option>
+                <option value="secuestro">Secuestro</option>
+                <option value="accidente_transito">Accidente de Tránsito</option>
+                <option value="incendio">Incendio</option>
+                <option value="otro">Otro (Especifique en la descripción)</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="fecha_hora">Fecha y Hora Aproximada:</label>
+            <input type="datetime-local" id="fecha_hora" name="fecha_hora" required>
+        </div>
+
+        <div>
+            <label>Ubicación del Incidente:</label>
+            <button type="button" id="obtenerUbicacion">
+                📍 Obtener mi Dirección Actual
+            </button>
+            <input type="text" id="ubicacion_manual" name="ubicacion_manual" placeholder="Dirección obtenida automáticamente o manual">
+            
+            <input type="hidden" id="latitud" name="latitud">
+            <input type="hidden" id="longitud" name="longitud">
+            <p id="mensaje_ubicacion" style="color: #007bff; margin-top: 10px;"></p>
+        </div>
+
+        <div>
+            <label for="descripcion">Describe lo sucedido:</label>
+            <textarea id="descripcion" name="descripcion" rows="5" placeholder="Cuéntanos con detalle lo que sucedió."></textarea>
+        </div>
+
+        <button type="submit" id="submit-button">Enviar Reporte de Alerta</button>
+
+    </form>
+    
+    <div style="width: 600px; max-width: 100%; text-align: center; margin-top: 20px;">
+        <button id="exportar-excel">⬇️ Exportar Todos los Reportes a Excel (CSV)</button>
+    </div>
+    
+    <div style="width: 600px; max-width: 100%; text-align: center; margin-top: 10px;">
+        <button id="activar-push" style="background-color: #fbbc05; color: #333; padding: 10px; border: none; border-radius: 5px; cursor: pointer;">
+            🔔 Activar Notificaciones Push en este Dispositivo
+        </button>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-messaging.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>

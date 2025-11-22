@@ -1,0 +1,147 @@
+/* ========================================================= */
+/* ESTILOS GLOBALES Y VARIABLES PARA MODO OSCURO */
+/* ========================================================= */
+:root {
+    --color-fondo-claro: #f7f7f9;
+    --color-fondo-tarjeta: white;
+    --color-texto-principal: #333;
+    --color-borde: #e0e0e0;
+    --color-alerta: #dc3545;
+    --color-primario: #007bff;
+}
+
+/* Modo oscuro: Cambia los colores al activar la clase 'dark-mode' en body */
+body.dark-mode {
+    --color-fondo-claro: #121212;
+    --color-fondo-tarjeta: #1e1e1e;
+    --color-texto-principal: #f0f0f0;
+    --color-borde: #333;
+    --color-alerta: #f44336;
+    --color-primario: #4d94ff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: var(--color-fondo-claro);
+    color: var(--color-texto-principal);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; 
+    min-height: 100vh;
+    transition: background-color 0.5s; 
+}
+
+/* ========================================================= */
+/* CONTENEDORES Y TÍTULOS */
+/* ========================================================= */
+form {
+    background-color: var(--color-fondo-tarjeta);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+    transition: background-color 0.5s, box-shadow 0.5s;
+    margin-top: 30px;
+}
+
+h1.titulo-alerta { 
+    text-align: center;
+    color: var(--color-alerta);
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--color-borde);
+    font-size: 2.5em; 
+    font-weight: 800;
+}
+
+h1.titulo-alerta span { 
+    display: block; 
+    font-size: 0.6em; 
+    font-weight: normal;
+    color: var(--color-texto-principal);
+    opacity: 0.7;
+    margin-top: 5px;
+}
+
+/* ========================================================= */
+/* CAMPOS DE ENTRADA Y BOTONES */
+/* ========================================================= */
+input[type="text"],
+input[type="datetime-local"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-borde); 
+    background-color: var(--color-fondo-claro); 
+    border-radius: 8px; 
+    box-sizing: border-box; 
+    transition: all 0.3s;
+    color: var(--color-texto-principal);
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    outline: none;
+    background-color: var(--color-fondo-tarjeta);
+}
+
+/* Botón de UBICACIÓN */
+#obtenerUbicacion {
+    background-color: var(--color-primario);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* Botón de ENVÍO (Alerta) */
+button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(180deg, var(--color-alerta) 0%, #a02030 100%); 
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s; 
+    margin-top: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+}
+
+/* Botón para exportar */
+#exportar-excel {
+    background-color: #107c10; /* Verde Excel */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: background-color 0.3s;
+}
+
+/* Estilos para el monitor de alertas (alertas.html) */
+.container {
+    background-color: var(--color-fondo-tarjeta);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.5s, box-shadow 0.5s;
+}
+.alerta-nueva {
+    border: 4px solid var(--color-alerta) !important;
+    background-color: rgba(220, 53, 69, 0.1) !important; 
+}
+body.dark-mode .alerta-nueva {
+    background-color: rgba(244, 67, 54, 0.1) !important; 
+}

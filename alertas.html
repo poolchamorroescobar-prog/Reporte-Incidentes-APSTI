@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor de Alertas en Tiempo Real</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <style>
+        /* Estilos específicos para la pantalla de alertas */
+        body {
+            background-color: #f4f4f9;
+            flex-direction: column;
+        }
+        .container {
+            max-width: 900px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        #alertas-container {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column-reverse; /* Muestra las alertas nuevas arriba */
+            gap: 15px;
+        }
+        .alerta-item {
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            animation: bounceIn 0.8s; /* Animación de entrada */
+        }
+        .alerta-nueva {
+            border: 4px solid #dc3545; /* Borde rojo llamativo */
+            background-color: #ffe0e3; /* Fondo rojo muy claro */
+            font-weight: bold;
+        }
+        /* Estilos para el botón de activación */
+        #activador-alerta {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        #activar-sonido {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.1); opacity: 0; }
+            60% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Monitor de Incidentes - Tiempo Real</h1>
+        <p>Esta pantalla recibe alertas instantáneas.</p>
+        
+        <audio id="alertaSonora" src="alarm.mp3" preload="auto"></audio>
+        
+        <div class="activador" id="activador-alerta">
+            <p>🔔 ¡Haz clic aquí para **activar el sonido de alarma**!</p>
+            <button id="activar-sonido">ACTIVA LA ALARMA</button>
+        </div>
+
+        <div id="alertas-container">
+            <div style="color: #6c757d;">Esperando nuevas alertas...</div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="alertas-script.js"></script>
+</body>
+</html>
